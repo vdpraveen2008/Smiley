@@ -1,0 +1,63 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f5fb">
+  <title>Canvas Studio — Draw something lovely</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'canvasapp/style.css' %}">
+  <script src="{% static 'canvasapp/script.js' %}" defer></script>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Canvas Studio home"><span class="brand-mark">✳</span><span>canvas<span class="brand-light">studio</span></span></a>
+      <div class="topbar-note"><span class="live-dot"></span> A little space to make something</div>
+      <button class="export-button" id="downloadButton" type="button"><span>↓</span> Export PNG</button>
+    </header>
+
+    <section class="intro">
+      <div><p class="eyebrow">YOUR CREATIVE CORNER</p><h1>Make room for <span>ideas.</span></h1><p class="subtitle">Pick a tool, choose a color, and see where your imagination goes.</p></div>
+      <div class="intro-spark" aria-hidden="true">✦</div>
+    </section>
+
+    <section class="studio" aria-label="Drawing studio">
+      <aside class="sidebar">
+        <div class="side-section"><div class="section-label">DRAWING TOOLS</div>
+          <div class="tools-grid" role="group" aria-label="Choose drawing tool">
+            <button class="tool active" type="button" data-tool="pen" aria-pressed="true"><span class="tool-symbol">✎</span><span>Pen</span></button>
+            <button class="tool" type="button" data-tool="line" aria-pressed="false"><span class="tool-symbol">／</span><span>Line</span></button>
+            <button class="tool" type="button" data-tool="rectangle" aria-pressed="false"><span class="tool-symbol">▱</span><span>Rectangle</span></button>
+            <button class="tool" type="button" data-tool="circle" aria-pressed="false"><span class="tool-symbol">◯</span><span>Circle</span></button>
+          </div>
+        </div>
+        <div class="side-section"><div class="section-label">COLOR</div>
+          <label class="color-picker-row"><span class="color-chip" id="colorChip"></span><span id="colorText">#5267E8</span><span class="picker-hint">Change</span><input id="colorPicker" type="color" value="#5267e8" aria-label="Choose drawing color"></label>
+          <div class="swatches" aria-label="Quick color choices">
+            <button type="button" class="swatch selected" data-color="#5267e8" style="--swatch:#5267e8" aria-label="Indigo"></button>
+            <button type="button" class="swatch" data-color="#ee6b5b" style="--swatch:#ee6b5b" aria-label="Coral"></button>
+            <button type="button" class="swatch" data-color="#f1b94e" style="--swatch:#f1b94e" aria-label="Golden yellow"></button>
+            <button type="button" class="swatch" data-color="#45a98c" style="--swatch:#45a98c" aria-label="Teal"></button>
+            <button type="button" class="swatch" data-color="#29324a" style="--swatch:#29324a" aria-label="Dark navy"></button>
+            <button type="button" class="swatch" data-color="#d66cb4" style="--swatch:#d66cb4" aria-label="Pink"></button>
+          </div>
+        </div>
+        <div class="side-section"><div class="section-label range-heading"><span>BRUSH SIZE</span><strong id="widthText">5 px</strong></div><input id="widthSlider" class="range" type="range" min="1" max="32" value="5" aria-label="Brush width"><div class="range-captions"><span>Fine</span><span>Bold</span></div></div>
+        <div class="side-section last-section"><div class="section-label">ACTIONS</div><button class="action-button" type="button" id="eraseButton"><span>◩</span> Eraser <small>toggle</small></button><button class="action-button clear-action" type="button" id="clearButton"><span>⌫</span> Clear canvas</button></div>
+        <div class="tip-card"><span class="tip-icon">✦</span><p><strong>Quick tip</strong><br>Click or touch and drag to draw. Shapes start where you press.</p></div>
+      </aside>
+
+      <div class="canvas-column">
+        <div class="canvas-topline"><div><h2>Your canvas</h2><p>Every great idea starts with a line.</p></div><span class="canvas-badge">UNTITLED · 01</span></div>
+        <div class="canvas-frame"><canvas id="drawingCanvas" aria-label="Interactive drawing canvas"></canvas><div class="empty-state" id="emptyState"><div class="empty-icon">✳</div><strong>Your canvas is ready</strong><span>Choose a tool and start creating</span></div></div>
+        <div class="canvas-bottomline"><span class="save-state"><i></i> Saved in this session</span><span id="coordinates">X: — &nbsp; Y: —</span></div>
+      </div>
+    </section>
+    <footer class="page-footer"><span>MADE FOR YOUR IMAGINATION</span><span>Take it one stroke at a time <b>✦</b></span></footer>
+  </main>
+</body>
+</html>

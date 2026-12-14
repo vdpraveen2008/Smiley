@@ -31,3 +31,19 @@ Validate the HTML and CSS code and execute the web application in Localhost.
 
 ## RESULT
 Thus the program for creating Smiley using HTML5 Canvas graphics is successfully executed.
+
+## Implementation in this repository
+
+The app is built with Django and the HTML5 Canvas API. The `canvasapp` page includes pen, line, rectangle, and circle drawing tools, color and brush controls, undo/clear actions, and PNG export.
+
+### Run locally
+
+```powershell
+python -m pip install -r requirements.txt
+python manage.py migrate
+python manage.py runserver
+```
+
+Open `http://127.0.0.1:8000/`. Django Admin is available at `/admin/`.
+
+For deployment, set a private `DJANGO_SECRET_KEY` environment variable and configure `DEBUG` and `ALLOWED_HOSTS` for the hosting environment.
